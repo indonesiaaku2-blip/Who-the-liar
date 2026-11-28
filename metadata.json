@@ -1,0 +1,6 @@
+{
+  "name": "Who's the liar",
+  "description": "Simulasi cerita interaktif berbasis antarmuka iOS dalam bahasa Indonesia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+    background-color: #050507;
+  }
+}
+
+.font-ios {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.ios-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.ios-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Realistic iMessage typing indicator wave */
+@keyframes iosTypingDot {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.42;
+  }
+  30% {
+    transform: translateY(-3.5px);
+    opacity: 1;
+  }
+}
+
+.typing-dot-1 {
+  animation: iosTypingDot 1.25s infinite ease-in-out;
+  animation-delay: 0ms;
+}
+.typing-dot-2 {
+  animation: iosTypingDot 1.25s infinite ease-in-out;
+  animation-delay: 170ms;
+}
+.typing-dot-3 {
+  animation: iosTypingDot 1.25s infinite ease-in-out;
+  animation-delay: 340ms;
+}
+
+/* Subtle glowing cue & light sweep on iMessage input bar */
+@keyframes inputGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 1.5px rgba(0, 122, 255, 0.32), 0 0 12px rgba(0, 122, 255, 0.14);
+    border-color: rgba(0, 122, 255, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 2.5px rgba(0, 122, 255, 0.62), 0 0 20px rgba(0, 122, 255, 0.32);
+    border-color: rgba(0, 122, 255, 0.92);
+  }
+}
+
+@keyframes inputShimmerSweep {
+  0% {
+    transform: translateX(-115%) skewX(-18deg);
+  }
+  65%, 100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.imessage-cue-glow {
+  animation: inputGlowPulse 2.1s infinite ease-in-out;
+}
+
+.imessage-shimmer-beam {
+  animation: inputShimmerSweep 2.6s infinite cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-dot-1,
+  .typing-dot-2,
+  .typing-dot-3,
+  .imessage-cue-glow,
+  .imessage-shimmer-beam {
+    animation: none;
+  }
+}
